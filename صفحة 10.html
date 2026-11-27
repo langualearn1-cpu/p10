@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2: Sea Animals - الدرس التفاعلي الناطق</title>
+    <!-- تحميل مكتبة Tailwind CSS للتصميم العصري المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط عربية وإنجليزية واضحة ومناسبة للأطفال -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(at 10% 10%, rgba(186, 230, 253, 0.55) 0px, transparent 50%),
+                radial-gradient(at 90% 15%, rgba(251, 207, 232, 0.45) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(254, 240, 138, 0.45) 0px, transparent 50%),
+                radial-gradient(at 15% 85%, rgba(167, 243, 208, 0.45) 0px, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230284c7' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+        .en-text {
+            font-family: 'Fredoka', 'Inter', sans-serif;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 0.3; }
+            100% { transform: scale(0.85); opacity: 0.8; }
+        }
+        .speaking-ring {
+            animation: pulse-ring 1.5s infinite ease-in-out;
+        }
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-float {
+            animation: float-gentle 4s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float-gentle 4.5s ease-in-out 1.2s infinite;
+        }
+        .audio-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .audio-btn:hover {
+            transform: scale(1.06);
+        }
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+        .clickable-phrase {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .clickable-phrase:hover {
+            transform: scale(1.02);
+        }
+        .shake {
+            animation: shake 0.4s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        /* تظليل البطاقة أو السطر النشط أثناء قراءة المعلمة */
+        .active-reading-box {
+            background-color: #fef9c3 !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.32), 0 10px 18px -3px rgba(245, 158, 11, 0.2) !important;
+            transform: scale(1.02);
+            transition: all 0.25s ease;
+        }
+        .active-reading-text {
+            background: linear-gradient(120deg, #fde047 0%, #fef08a 100%);
+            padding: 2px 8px;
+            border-radius: 8px;
+            color: #78350f !important;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+            transition: all 0.25s ease;
+        }
+        /* خلفية مائية لطيفة لبوستر الحيوانات البحرية */
+        .ocean-banner-bg {
+            background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 50%, #e0f2fe 100%);
+            position: relative;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 pb-20">
+
+    <!-- شريط علوي ثابت يوضح عنوان الدرس وأدوات التحكم بالصوت -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-sky-100">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- عنوان الدرس -->
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="speakText('Unit 2. Sea Animals. Finding Out Time.')" class="audio-btn bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white px-5 py-1.5 rounded-full font-bold text-lg sm:text-xl shadow-md flex items-center gap-2" title="اضغط لسماع العنوان">
+                    <span class="en-text">Unit 2: Sea Animals</span>
+                    <i class="fa-solid fa-water text-sky-200 text-base"></i>
+                </button>
+                <span class="hidden md:inline-block text-sm font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                    الصفحة 10 • الحيوانات البحرية
+                </span>
+            </div>
+
+            <!-- مؤشر المعلمة الصوتية (نفس نظام الصوت التعليمي الهادئ) -->
+            <div id="teacher-status-box" class="flex flex-wrap items-center gap-2.5 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full shadow-inner">
+                <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-teal-600 text-white shrink-0">
+                    <span id="teacher-pulse" class="hidden absolute inset-0 rounded-full bg-teal-400 speaking-ring"></span>
+                    <i class="fa-solid fa-chalkboard-user relative z-10 text-sm"></i>
+                </div>
+                <div class="text-xs sm:text-sm">
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-teal-700">
+                        <span>الصوت:</span>
+                        <select id="teacher-voice-select" onchange="changeTeacherVoice(this.value)" class="bg-white/90 border border-teal-300 rounded-lg px-2 py-0.5 text-[11px] font-bold text-teal-900 focus:outline-none cursor-pointer">
+                            <option value="calm-female" selected>معلمة هادئة (صوت تعليمي 0.76x)</option>
+                            <option value="calm-male">معلم هادئ (صوت تعليمي 0.76x)</option>
+                        </select>
+                        <button type="button" onclick="toggleSpeechSpeed()" id="speed-toggle-btn" class="bg-white/90 hover:bg-teal-100 border border-teal-300 rounded-lg px-2 py-0.5 text-[11px] font-bold text-teal-900 transition cursor-pointer" title="تبديل سرعة النطق للتدريب">
+                            <i class="fa-solid fa-gauge-high text-teal-600"></i> <span id="speed-label">هادئ (0.76x)</span>
+                        </button>
+                    </div>
+                </div>
+                <button type="button" onclick="stopAudio()" id="stop-audio-btn" class="hidden mr-1 bg-rose-100 hover:bg-rose-200 text-rose-700 px-2.5 py-1 rounded-full text-xs font-bold transition">
+                    <i class="fa-solid fa-stop"></i> إيقاف
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- مؤشر القراءة الحي -->
+    <div id="liveReadingToast" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 backdrop-blur-md text-white px-5 py-2.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-8 max-w-[94vw]">
+        <div class="w-3 h-3 rounded-full bg-emerald-400 animate-ping flex-shrink-0"></div>
+        <div class="truncate" dir="ltr">
+            <span id="toastRateLabel" class="text-[11px] text-slate-400 block font-sans">Calm Educational Voice (0.76x):</span>
+            <span id="toastWord" class="en-text font-black text-amber-300 text-base sm:text-lg tracking-wide">...</span>
+        </div>
+    </div>
+
+    <!-- صندوق الإشعارات اللطيف للأطفال -->
+    <div id="toast-message" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 hidden bg-slate-800 text-white px-6 py-3 rounded-2xl shadow-xl font-bold text-sm flex items-center gap-2 transition-all">
+        <i class="fa-solid fa-sparkles text-yellow-400"></i>
+        <span id="toast-text">أحسنت!</span>
+    </div>
+
+    <!-- المحتوى الرئيسي للدرس -->
+    <main class="max-w-5xl mx-auto px-4 pt-6 space-y-10">
+
+        <!-- ========================================== -->
+        <!-- القسم الأول (تمرين 1): Listen, point, and practice -->
+        <!-- ========================================== -->
+        <section class="bg-white rounded-3xl shadow-lg border border-sky-200 overflow-hidden">
+            <!-- رأس القسم -->
+            <div dir="ltr" class="bg-gradient-to-r from-sky-500 via-blue-600 to-cyan-500 p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-white">
+                <div class="flex items-center gap-3 clickable-phrase" onclick="speakText('1. Listen, point, and practice.')">
+                    <span class="bg-white text-sky-600 w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-lg shadow shrink-0">1</span>
+                    <h2 class="en-text text-xl sm:text-2xl font-bold tracking-wide">Listen, point, and practice.</h2>
+                </div>
+                <button type="button" dir="rtl" onclick="speakSequence(allPosterPhrases)" class="audio-btn bg-white/25 hover:bg-white/35 text-white border border-white/40 px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-2 backdrop-blur-sm">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span>استمع لجميع الكلمات (6)</span>
+                </button>
+            </div>
+
+            <!-- شريط تشغيل الجمل الوصفية بالمنتصف -->
+            <div class="bg-amber-50/80 border-b border-amber-100 px-5 py-3 flex items-center justify-center">
+                <button type="button" onclick="playAllPosterSentences()" class="audio-btn bg-amber-500 hover:bg-amber-600 text-white px-5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow flex items-center gap-2 transition">
+                    <i class="fa-solid fa-headphones"></i>
+                    <span>قراءة الجمل الوصفية كلها</span>
+                </button>
+            </div>
+
+            <!-- شبكة بطاقات الحيوانات البحرية الـ 6 -->
+            <div dir="ltr" class="ocean-banner-bg p-4 sm:p-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                    <!-- 1. A seahorse / slow -->
+                    <div id="card-seahorse" data-speak="a seahorse, slow" class="sentence-box bg-white/95 rounded-3xl border-2 border-sky-200 p-4 shadow-md hover:shadow-lg transition-all flex flex-col justify-between gap-3">
+                        <div class="relative rounded-2xl overflow-hidden border border-sky-100 bg-white p-1 clickable-phrase" onclick="speakText('a seahorse, slow', null, false, 'card-seahorse')">
+                            <button type="button" onclick="event.stopPropagation(); speakText('a seahorse, slow', null, false, 'card-seahorse')" class="audio-btn absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-sky-50 text-sky-600 shadow-md flex items-center justify-center border border-sky-200" title="استمع للنطق">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                            <div id="svg-template-seahorse" class="w-full h-44 mx-auto animate-float flex items-center justify-center bg-white">
+                                <svg viewBox="30 6 165 252" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                                    <defs>
+                                        <linearGradient id="seahorseBody" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#facc15"/>
+                                            <stop offset="40%" stop-color="#f59e0b"/>
+                                            <stop offset="100%" stop-color="#ea580c"/>
+                                        </linearGradient>
+                                        <linearGradient id="seahorseBlue" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#38bdf8"/>
+                                            <stop offset="55%" stop-color="#0284c7"/>
+                                            <stop offset="100%" stop-color="#0369a1"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M90,44 L86,21 L102,32 L114,10 L126,30 L144,18 L143,39 L162,35 L153,54 L171,59 L157,76 L173,88 L157,103 L170,118 L154,132 L164,148 L146,159 L140,148 L135,55 Z" fill="url(#seahorseBlue)" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+                                    <path d="M132,148 L169,133 C182,150 180,180 160,195 L130,175 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+                                    <line x1="133" y1="156" x2="170" y2="152" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                                    <line x1="133" y1="164" x2="169" y2="168" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                                    <line x1="132" y1="172" x2="160" y2="184" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M97,118 C80,140 82,182 112,206 L126,196 C106,172 104,142 114,122 Z" fill="url(#seahorseBlue)" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+                                    <path d="M103,121 C90,144 92,178 115,200" fill="none" stroke="#bae6fd" stroke-width="4.5" stroke-linecap="round"/>
+                                    <path d="M112,203 C126,214 137,224 137,235 L146,224 C143,209 130,199 118,192 Z" fill="#0284c7"/>
+                                    <path d="M94,42 C123,29 154,48 156,83 C157,106 147,122 143,140 C139,160 150,188 156,211 C162,235 145,254 120,252 C97,250 91,227 104,217 C115,210 125,219 119,227 C115,232 108,230 110,225 C102,229 105,241 118,241 C135,241 143,225 135,209 C122,188 101,175 101,148 C101,132 108,124 97,118 C104,108 112,102 114,96 C102,98 91,92 82,92 C70,92 64,105 51,103 C41,101 39,86 49,83 C60,81 70,74 76,59 C80,49 87,45 94,42 Z" fill="url(#seahorseBody)" stroke="#0f172a" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+                                    <path d="M90,134 Q108,136 125,135" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                                    <path d="M87,150 Q108,152 128,150" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                                    <path d="M90,166 Q110,168 130,165" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                                    <path d="M97,182 Q115,183 133,180" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                                    <path d="M108,197 Q122,197 137,193" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                                    <path d="M114,96 C126,94 134,86 135,75" fill="none" stroke="#0f172a" stroke-width="3.8" stroke-linecap="round"/>
+                                    <path d="M51,88 Q54,91 57,88" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+                                    <ellipse cx="74" cy="60" rx="8.5" ry="11.5" fill="#bae6fd" stroke="#0f172a" stroke-width="3.8"/>
+                                    <ellipse cx="72" cy="60" rx="4.8" ry="6.8" fill="#0f172a"/>
+                                    <circle cx="71" cy="57" r="2.2" fill="#ffffff"/>
+                                    <circle cx="99" cy="63" r="15" fill="#bae6fd" stroke="#0f172a" stroke-width="3.8"/>
+                                    <circle cx="98" cy="63" r="8.8" fill="#0f172a"/>
+                                    <circle cx="95" cy="59" r="3.4" fill="#ffffff"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="text-center space-y-2">
+                            <div class="sentence-text flex items-center justify-center gap-2 text-lg md:text-xl font-bold en-text">
+                                <button type="button" onclick="speakText('a seahorse', null, false, 'card-seahorse')" class="text-blue-900 hover:text-sky-600 underline decoration-dotted px-1.5 py-0.5 rounded transition">a seahorse</button>
+                                <span class="text-slate-300">/</span>
+                                <button type="button" onclick="speakText('slow', null, false, 'card-seahorse')" class="text-amber-600 hover:text-amber-500 underline decoration-dotted px-1.5 py-0.5 rounded transition">slow</button>
+                            </div>
+                            <p dir="rtl" class="text-xs sm:text-sm text-slate-600 font-bold">حصان البحر / بطيء</p>
+                            <button type="button" dir="rtl" onclick="speakCardWithPause('It\'s a seahorse.', 'It is slow.', 'card-seahorse')" class="audio-btn w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold py-2 px-3 rounded-xl text-xs shadow-sm flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>انطق الجملة: <span class="en-text">It's a seahorse.</span></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. A walrus / fat -->
+                    <div id="card-walrus" data-speak="a walrus, fat" class="sentence-box bg-white/95 rounded-3xl border-2 border-sky-200 p-4 shadow-md hover:shadow-lg transition-all flex flex-col justify-between gap-3">
+                        <div class="relative rounded-2xl overflow-hidden border border-sky-100 bg-white p-1 clickable-phrase" onclick="speakText('a walrus, fat', null, false, 'card-walrus')">
+                            <button type="button" onclick="event.stopPropagation(); speakText('a walrus, fat', null, false, 'card-walrus')" class="audio-btn absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-sky-50 text-sky-600 shadow-md flex items-center justify-center border border-sky-200" title="استمع للنطق">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                            <div id="svg-template-walrus" class="w-full h-44 mx-auto animate-float-delayed flex items-center justify-center bg-white">
+                                <svg viewBox="0 0 240 200" preserveAspectRatio="xMidYMid meet" class="w-full h-full rounded-xl overflow-hidden">
+                                    <defs>
+                                        <linearGradient id="arcticSky" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#bae6fd"/>
+                                            <stop offset="100%" stop-color="#e0f2fe"/>
+                                        </linearGradient>
+                                        <linearGradient id="walrusGrad" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#a16207"/>
+                                            <stop offset="45%" stop-color="#854d0e"/>
+                                            <stop offset="100%" stop-color="#5c330a"/>
+                                        </linearGradient>
+                                        <linearGradient id="muzzleGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#e2b483"/>
+                                            <stop offset="100%" stop-color="#c68b53"/>
+                                        </linearGradient>
+                                        <linearGradient id="tuskGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#ffffff"/>
+                                            <stop offset="70%" stop-color="#f1f5f9"/>
+                                            <stop offset="100%" stop-color="#cbd5e1"/>
+                                        </linearGradient>
+                                        <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#0284c7"/>
+                                            <stop offset="100%" stop-color="#0369a1"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="240" height="200" fill="url(#arcticSky)"/>
+                                    <path d="M-15,105 L35,45 L75,78 L115,105 Z" fill="#ffffff" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <path d="M35,45 L52,105 L75,78 Z" fill="#bae6fd"/>
+                                    <path d="M105,105 L165,25 L205,58 L255,105 Z" fill="#ffffff" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <path d="M165,25 L182,105 L205,58 Z" fill="#bae6fd"/>
+                                    <rect y="105" width="240" height="95" fill="url(#oceanGrad)"/>
+                                    <line x1="0" y1="105" x2="240" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+                                    <path d="M18,148 C15,134 55,130 120,130 C185,130 225,135 222,152 C220,170 175,176 120,176 C65,176 22,168 18,148 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                                    <path d="M18,148 C22,168 65,176 120,176 C175,176 220,170 222,152 L222,162 C220,180 175,186 120,186 C65,186 22,178 18,158 Z" fill="#93c5fd" stroke="#1e293b" stroke-width="2.5"/>
+                                    <ellipse cx="122" cy="153" rx="75" ry="12" fill="#0f172a" opacity="0.18"/>
+                                    <path d="M182,135 L212,122 C217,120 219,126 213,130 L216,133 C219,136 215,140 210,138 L188,144 Z" fill="#6b3b0c" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <path d="M184,142 L214,158 C219,161 217,166 211,164 L208,167 C205,169 201,166 203,161 L178,148 Z" fill="#78420e" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <path d="M62,72 C58,102 45,118 48,136 L34,142 C27,145 29,151 37,150 L62,148 C78,156 125,158 168,150 C186,147 194,136 184,124 C166,102 135,88 112,72 Z" fill="url(#walrusGrad)" stroke="#1e293b" stroke-width="2.8" stroke-linejoin="round"/>
+                                    <path d="M126,95 C132,106 130,118 124,126" fill="none" stroke="#451a03" stroke-width="2.2" stroke-linecap="round"/>
+                                    <path d="M148,108 C153,118 152,128 146,135" fill="none" stroke="#451a03" stroke-width="2.2" stroke-linecap="round"/>
+                                    <path d="M62,72 C58,40 106,40 112,72" fill="url(#walrusGrad)" stroke="#1e293b" stroke-width="2.8"/>
+                                    <path d="M80,116 C78,132 82,146 96,152 L114,154 C119,154 119,149 112,147 L116,144 C119,141 115,138 109,138 C105,130 104,120 100,112" fill="#854d0e" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M72,82 Q85,95 98,82 Z" fill="#450a0a" stroke="#1e293b" stroke-width="2.2"/>
+                                    <path d="M77,85 Q85,81 93,85 Q85,91 77,85 Z" fill="#fb7185"/>
+                                    <path d="M66,81 L69,118 C69,122 74,122 74,118 L76,82 Z" fill="url(#tuskGrad)" stroke="#1e293b" stroke-width="2.3" stroke-linejoin="round"/>
+                                    <path d="M94,82 L96,118 C96,122 101,122 101,118 L104,81 Z" fill="url(#tuskGrad)" stroke="#1e293b" stroke-width="2.3" stroke-linejoin="round"/>
+                                    <path d="M61,75 C59,65 76,62 85,68 C94,62 111,65 109,75 C110,85 93,88 85,81 C77,88 60,85 61,75 Z" fill="url(#muzzleGrad)" stroke="#1e293b" stroke-width="2.5"/>
+                                    <circle cx="69" cy="73" r="1.4" fill="#78350f"/>
+                                    <circle cx="74" cy="76" r="1.4" fill="#78350f"/>
+                                    <circle cx="68" cy="78" r="1.4" fill="#78350f"/>
+                                    <circle cx="101" cy="73" r="1.4" fill="#78350f"/>
+                                    <circle cx="96" cy="76" r="1.4" fill="#78350f"/>
+                                    <circle cx="102" cy="78" r="1.4" fill="#78350f"/>
+                                    <ellipse cx="85" cy="65" rx="7" ry="4.5" fill="#291509" stroke="#1e293b" stroke-width="1.8"/>
+                                    <ellipse cx="83" cy="63.5" rx="2.5" ry="1.2" fill="#ffffff" opacity="0.4"/>
+                                    <circle cx="74" cy="54" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                                    <circle cx="75" cy="54" r="2.8" fill="#0f172a"/>
+                                    <circle cx="76" cy="52.8" r="1.1" fill="#ffffff"/>
+                                    <circle cx="96" cy="54" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                                    <circle cx="95" cy="54" r="2.8" fill="#0f172a"/>
+                                    <circle cx="96" cy="52.8" r="1.1" fill="#ffffff"/>
+                                    <path d="M69,47 Q74,44 78,47" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M92,47 Q96,44 101,47" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="text-center space-y-2">
+                            <div class="sentence-text flex items-center justify-center gap-2 text-lg md:text-xl font-bold en-text">
+                                <button type="button" onclick="speakText('a walrus', null, false, 'card-walrus')" class="text-blue-900 hover:text-sky-600 underline decoration-dotted px-1.5 py-0.5 rounded transition">a walrus</button>
+                                <span class="text-slate-300">/</span>
+                                <button type="button" onclick="speakText('fat', null, false, 'card-walrus')" class="text-amber-600 hover:text-amber-500 underline decoration-dotted px-1.5 py-0.5 rounded transition">fat</button>
+                            </div>
+                            <p dir="rtl" class="text-xs sm:text-sm text-slate-600 font-bold">فظ البحر / سمين</p>
+                            <button type="button" dir="rtl" onclick="speakCardWithPause('It\'s a walrus.', 'It is fat.', 'card-walrus')" class="audio-btn w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold py-2 px-3 rounded-xl text-xs shadow-sm flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>انطق الجملة: <span class="en-text">It's a walrus.</span></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. A whale / big -->
+                    <div id="card-whale" data-speak="a whale, big" class="sentence-box bg-white/95 rounded-3xl border-2 border-sky-200 p-4 shadow-md hover:shadow-lg transition-all flex flex-col justify-between gap-3">
+                        <div class="relative rounded-2xl overflow-hidden border border-sky-100 bg-white p-1 clickable-phrase" onclick="speakText('a whale, big', null, false, 'card-whale')">
+                            <button type="button" onclick="event.stopPropagation(); speakText('a whale, big', null, false, 'card-whale')" class="audio-btn absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-sky-50 text-sky-600 shadow-md flex items-center justify-center border border-sky-200" title="استمع للنطق">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                            <div id="svg-template-whale" class="w-full h-44 mx-auto animate-float flex items-center justify-center bg-white">
+                                <svg viewBox="5 15 250 225" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                                    <defs>
+                                        <linearGradient id="whaleBlue" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#3b82f6"/>
+                                            <stop offset="55%" stop-color="#2563eb"/>
+                                            <stop offset="100%" stop-color="#1d4ed8"/>
+                                        </linearGradient>
+                                        <linearGradient id="whaleBelly" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#e0f2fe"/>
+                                            <stop offset="65%" stop-color="#bae6fd"/>
+                                            <stop offset="100%" stop-color="#7dd3fc"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M76,184 C74,205 84,225 96,227 C104,228 104,212 96,192 Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+                                    <path d="M26,154 C36,196 82,218 134,204 C174,193 198,162 204,124 L178,136 C152,162 118,166 96,154 C68,162 42,160 26,154 Z" fill="url(#whaleBelly)" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+                                    <path d="M44,160 Q58,184 82,196" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                                    <path d="M62,160 Q78,186 105,198" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                                    <path d="M80,158 Q98,184 126,194" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                                    <path d="M98,156 Q116,178 145,186" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                                    <path d="M116,156 Q135,172 162,176" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                                    <path d="M136,152 Q154,164 176,164" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                                    <path d="M22,126 C24,84 58,64 98,74 C134,84 156,120 176,118 C192,116 198,98 192,82 C172,72 162,50 176,28 C174,48 184,64 202,68 C218,70 234,62 248,48 C246,74 230,90 208,92 C208,124 192,154 162,166 C136,176 112,170 96,154 C74,162 46,162 26,154 C14,148 12,134 22,126 Z" fill="url(#whaleBlue)" stroke="#0f172a" stroke-width="3.6" stroke-linejoin="round"/>
+                                    <path d="M28,118 C32,86 62,72 94,79 C64,77 38,92 28,118 Z" fill="#60a5fa" opacity="0.7"/>
+                                    <path d="M174,42 C172,58 182,70 198,74 C186,66 178,54 174,42 Z" fill="#1e40af" opacity="0.55"/>
+                                    <path d="M206,74 C220,76 232,68 242,58 C234,74 220,84 206,84 Z" fill="#1e40af" opacity="0.45"/>
+                                    <path d="M26,154 C54,162 82,160 100,145" fill="none" stroke="#0f172a" stroke-width="3.4" stroke-linecap="round"/>
+                                    <path d="M93,144 Q101,142 104,149" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+                                    <path d="M104,164 C116,192 138,218 156,226 C164,228 164,214 150,192 C140,176 128,164 118,158 Z" fill="url(#whaleBlue)" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+                                    <path d="M112,166 C122,188 138,208 152,218 C142,202 130,184 120,166 Z" fill="#60a5fa" opacity="0.55"/>
+                                    <ellipse cx="82" cy="118" rx="13" ry="16" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+                                    <ellipse cx="84" cy="119" rx="8.5" ry="11" fill="#0284c7"/>
+                                    <ellipse cx="84" cy="119" rx="5.5" ry="7.5" fill="#0f172a"/>
+                                    <circle cx="81" cy="114" r="3.4" fill="#ffffff"/>
+                                    <circle cx="87" cy="122" r="1.6" fill="#ffffff"/>
+                                    <path d="M72,98 Q83,93 93,99" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+                                    <path d="M78,137 Q94,132 108,136" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="text-center space-y-2">
+                            <div class="sentence-text flex items-center justify-center gap-2 text-lg md:text-xl font-bold en-text">
+                                <button type="button" onclick="speakText('a whale', null, false, 'card-whale')" class="text-blue-900 hover:text-sky-600 underline decoration-dotted px-1.5 py-0.5 rounded transition">a whale</button>
+                                <span class="text-slate-300">/</span>
+                                <button type="button" onclick="speakText('big', null, false, 'card-whale')" class="text-amber-600 hover:text-amber-500 underline decoration-dotted px-1.5 py-0.5 rounded transition">big</button>
+                            </div>
+                            <p dir="rtl" class="text-xs sm:text-sm text-slate-600 font-bold">حوت / كبير</p>
+                            <button type="button" dir="rtl" onclick="speakCardWithPause('It\'s a whale.', 'It is big.', 'card-whale')" class="audio-btn w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold py-2 px-3 rounded-xl text-xs shadow-sm flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>انطق الجملة: <span class="en-text">It's a whale.</span></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Sharks / scary -->
+                    <div id="card-sharks" data-speak="sharks, scary" class="sentence-box bg-white/95 rounded-3xl border-2 border-teal-200 p-4 shadow-md hover:shadow-lg transition-all flex flex-col justify-between gap-3">
+                        <div class="relative rounded-2xl overflow-hidden border border-teal-100 bg-white p-1 clickable-phrase" onclick="speakText('sharks, scary', null, false, 'card-sharks')">
+                            <button type="button" onclick="event.stopPropagation(); speakText('sharks, scary', null, false, 'card-sharks')" class="audio-btn absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-teal-50 text-teal-600 shadow-md flex items-center justify-center border border-teal-200" title="استمع للنطق">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                            <div id="svg-template-sharks" class="w-full h-44 mx-auto animate-float-delayed flex items-center justify-center bg-white">
+                                <svg viewBox="0 10 340 165" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                                    <defs>
+                                        <linearGradient id="sharkBlue" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#0284c7"/>
+                                            <stop offset="60%" stop-color="#0369a1"/>
+                                            <stop offset="100%" stop-color="#1e3a8a"/>
+                                        </linearGradient>
+                                        <linearGradient id="sharkBelly" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#f8fafc"/>
+                                            <stop offset="100%" stop-color="#cbd5e1"/>
+                                        </linearGradient>
+                                        <linearGradient id="splashWater" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+                                            <stop offset="100%" stop-color="#0284c7" stop-opacity="0.25"/>
+                                        </linearGradient>
+                                        <g id="cartoonShark">
+                                            <path d="M25,115 Q10,85 35,60 Q45,35 75,42 Q95,20 115,48 Q145,45 140,78 Q155,105 130,128 Q105,148 75,138 Q40,145 25,115 Z" fill="url(#splashWater)"/>
+                                            <circle cx="22" cy="52" r="4" fill="#38bdf8" opacity="0.7"/>
+                                            <circle cx="138" cy="44" r="3.5" fill="#38bdf8" opacity="0.7"/>
+                                            <circle cx="148" cy="92" r="4.5" fill="#0ea5e9" opacity="0.6"/>
+                                            <circle cx="30" cy="135" r="3.5" fill="#0ea5e9" opacity="0.6"/>
+                                            <path d="M52,102 L38,136 C42,140 54,132 65,108 Z" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+                                            <path d="M68,54 C74,30 88,18 96,18 C94,32 94,46 98,58 Z" fill="url(#sharkBlue)" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+                                            <path d="M122,74 L130,66 L132,76 Z" fill="#0369a1" stroke="#0f172a" stroke-width="2"/>
+                                            <path d="M104,104 L112,116 L118,102 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                                            <path d="M14,76 C22,106 58,116 96,104 C118,97 132,88 140,82 L134,76 C112,88 86,90 66,80 C48,88 26,86 14,76 Z" fill="url(#sharkBelly)" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+                                            <path d="M10,66 C22,48 56,46 96,58 C118,65 130,72 140,74 L162,44 C166,42 166,48 158,68 C154,78 154,86 158,96 C162,106 160,112 154,108 L138,84 C122,94 98,100 76,92 C60,86 50,78 36,78 C22,78 12,74 10,66 Z" fill="url(#sharkBlue)" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+                                            <path d="M18,62 C34,50 62,50 88,58 C62,54 36,54 18,62 Z" fill="#7dd3fc" opacity="0.65"/>
+                                            <path d="M18,78 C28,76 44,76 54,82 C46,94 28,94 18,78 Z" fill="#7f1d1d" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+                                            <path d="M21,78 L24,83 L27,77 L30,83 L33,77 L36,83 L39,78 L42,83 L45,79 L48,84 L51,81" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                                            <path d="M23,85 L26,81 L29,87 L32,82 L35,88 L38,83 L41,88 L44,83 L47,87" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                                            <path d="M64,66 Q62,74 64,82" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                                            <path d="M69,67 Q67,74 69,81" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                                            <path d="M74,68 Q72,74 74,80" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                                            <path d="M74,88 C84,112 102,134 118,142 C122,143 122,134 110,116 C100,102 92,92 84,86 Z" fill="url(#sharkBlue)" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+                                            <path d="M80,90 C90,110 104,126 114,136 C106,122 96,106 86,90 Z" fill="#38bdf8" opacity="0.5"/>
+                                            <ellipse cx="42" cy="63" rx="6.5" ry="7.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                                            <circle cx="41" cy="63" r="4" fill="#0f172a"/>
+                                            <circle cx="39.5" cy="61" r="1.6" fill="#ffffff"/>
+                                            <path d="M34,56 L49,60" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                                        </g>
+                                    </defs>
+                                    <use href="#cartoonShark" x="2" y="8"/>
+                                    <use href="#cartoonShark" x="172" y="8"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="text-center space-y-2">
+                            <div class="sentence-text flex items-center justify-center gap-2 text-lg md:text-xl font-bold en-text">
+                                <button type="button" onclick="speakText('sharks', null, false, 'card-sharks')" class="text-teal-900 hover:text-teal-600 underline decoration-dotted px-1.5 py-0.5 rounded transition">sharks</button>
+                                <span class="text-slate-300">/</span>
+                                <button type="button" onclick="speakText('scary', null, false, 'card-sharks')" class="text-rose-600 hover:text-rose-500 underline decoration-dotted px-1.5 py-0.5 rounded transition">scary</button>
+                            </div>
+                            <p dir="rtl" class="text-xs sm:text-sm text-slate-600 font-bold">أسماك القرش (جمع) / مخيفة</p>
+                            <button type="button" dir="rtl" onclick="speakCardWithPause('They\'re sharks.', 'They are scary.', 'card-sharks')" class="audio-btn w-full bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700 text-white font-bold py-2 px-3 rounded-xl text-xs shadow-sm flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>انطق الجملة: <span class="en-text">They're sharks.</span></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 5. Seals / cute -->
+                    <div id="card-seals" data-speak="seals, cute" class="sentence-box bg-white/95 rounded-3xl border-2 border-teal-200 p-4 shadow-md hover:shadow-lg transition-all flex flex-col justify-between gap-3">
+                        <div class="relative rounded-2xl overflow-hidden border border-teal-100 bg-white p-1 clickable-phrase" onclick="speakText('seals, cute', null, false, 'card-seals')">
+                            <button type="button" onclick="event.stopPropagation(); speakText('seals, cute', null, false, 'card-seals')" class="audio-btn absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-teal-50 text-teal-600 shadow-md flex items-center justify-center border border-teal-200" title="استمع للنطق">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                            <div id="svg-template-seals" class="w-full h-44 mx-auto animate-float flex items-center justify-center bg-white">
+                                <svg viewBox="10 5 240 245" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                                    <defs>
+                                        <linearGradient id="sealBody" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#7fa8b8"/>
+                                            <stop offset="55%" stop-color="#5d899b"/>
+                                            <stop offset="100%" stop-color="#3c6373"/>
+                                        </linearGradient>
+                                        <linearGradient id="sealBelly" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#f1f5f9"/>
+                                            <stop offset="100%" stop-color="#cbd5e1"/>
+                                        </linearGradient>
+                                        <radialGradient id="bubbleGrad" cx="35%" cy="35%" r="65%">
+                                            <stop offset="0%" stop-color="#ffffff"/>
+                                            <stop offset="40%" stop-color="#7dd3fc"/>
+                                            <stop offset="100%" stop-color="#0284c7"/>
+                                        </radialGradient>
+                                    </defs>
+                                    <circle cx="116" cy="14" r="3" fill="url(#bubbleGrad)" stroke="#0369a1" stroke-width="0.6"/>
+                                    <circle cx="110" cy="22" r="3.5" fill="url(#bubbleGrad)" stroke="#0369a1" stroke-width="0.6"/>
+                                    <circle cx="122" cy="22" r="5" fill="url(#bubbleGrad)" stroke="#0369a1" stroke-width="0.6"/>
+                                    <circle cx="124" cy="40" r="2.8" fill="url(#bubbleGrad)" stroke="#0369a1" stroke-width="0.6"/>
+                                    <circle cx="118" cy="78" r="3" fill="url(#bubbleGrad)" stroke="#0369a1" stroke-width="0.6"/>
+                                    <circle cx="110" cy="90" r="4" fill="url(#bubbleGrad)" stroke="#0369a1" stroke-width="0.6"/>
+                                    <circle cx="124" cy="102" r="5.5" fill="url(#bubbleGrad)" stroke="#0369a1" stroke-width="0.6"/>
+                                    <circle cx="126" cy="126" r="2.5" fill="url(#bubbleGrad)" stroke="#0369a1" stroke-width="0.6"/>
+                                    <circle cx="176" cy="148" r="2.5" fill="url(#bubbleGrad)" stroke="#0369a1" stroke-width="0.6"/>
+                                    <circle cx="185" cy="158" r="3.5" fill="url(#bubbleGrad)" stroke="#0369a1" stroke-width="0.6"/>
+                                    <circle cx="112" cy="198" r="2.5" fill="url(#bubbleGrad)" stroke="#0369a1" stroke-width="0.6"/>
+                                    <circle cx="126" cy="196" r="2.5" fill="url(#bubbleGrad)" stroke="#0369a1" stroke-width="0.6"/>
+                                    <circle cx="118" cy="208" r="5" fill="url(#bubbleGrad)" stroke="#0369a1" stroke-width="0.6"/>
+                                    <g>
+                                        <path d="M84,118 C82,102 82,88 86,84 C94,86 102,98 104,116 Z" fill="#477080" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                        <path d="M40,68 C32,104 40,148 64,174 C88,194 122,196 146,184 L144,172 C118,176 86,166 66,142 C48,118 42,92 40,68 Z" fill="url(#sealBelly)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                        <path d="M74,10 C64,18 54,44 46,68 C36,96 42,134 62,158 C82,182 118,184 144,174 C148,184 156,192 166,188 C176,184 180,174 176,168 C174,162 164,154 152,148 C138,142 122,144 108,150 C86,144 68,124 62,98 C58,82 62,68 72,62 C88,58 106,52 114,42 C106,38 94,38 82,42 C82,28 80,16 74,10 Z" fill="url(#sealBody)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                                        <path d="M68,26 L62,48 M74,22 L72,46 M96,44 L80,52" stroke="#1e293b" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+                                        <circle cx="52" cy="86" r="3.5" fill="#335563" opacity="0.75"/>
+                                        <circle cx="58" cy="104" r="4.5" fill="#335563" opacity="0.75"/>
+                                        <circle cx="50" cy="116" r="2.8" fill="#335563" opacity="0.75"/>
+                                        <circle cx="68" cy="126" r="5" fill="#335563" opacity="0.75"/>
+                                        <circle cx="60" cy="138" r="3.2" fill="#335563" opacity="0.75"/>
+                                        <circle cx="82" cy="144" r="4.2" fill="#335563" opacity="0.75"/>
+                                        <circle cx="96" cy="154" r="3" fill="#335563" opacity="0.75"/>
+                                        <circle cx="114" cy="152" r="4" fill="#335563" opacity="0.75"/>
+                                        <path d="M62,144 C44,144 26,134 14,122 C12,126 16,134 22,138 C16,140 16,146 24,148 C18,152 20,156 28,156 C42,158 56,156 68,152 Z" fill="url(#sealBody)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                        <path d="M24,138 L44,146 M26,147 L46,150" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+                                        <path d="M142,172 C140,184 146,192 156,190 C162,188 164,180 162,174 Z" fill="#7f1d1d" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+                                        <path d="M144,182 Q151,178 156,184 Q152,190 145,188 Z" fill="#fb7185"/>
+                                        <ellipse cx="168" cy="166" rx="5.5" ry="3.8" transform="rotate(-15 168 166)" fill="#fb7185" stroke="#1e293b" stroke-width="1.6"/>
+                                        <ellipse cx="166.5" cy="164.8" rx="2" ry="1" fill="#ffffff" opacity="0.7"/>
+                                        <path d="M174,168 Q184,166 190,168 M173,171 Q182,172 188,175 M162,172 Q160,180 158,186 M166,172 Q165,180 164,186" fill="none" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/>
+                                        <ellipse cx="144" cy="154" rx="5.5" ry="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+                                        <ellipse cx="145.5" cy="154.5" rx="3.5" ry="4.8" fill="#0284c7"/>
+                                        <ellipse cx="145.5" cy="154.5" rx="2" ry="3" fill="#0f172a"/>
+                                        <circle cx="144.2" cy="152" r="1.4" fill="#ffffff"/>
+                                        <ellipse cx="161" cy="154" rx="5.5" ry="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+                                        <ellipse cx="162.5" cy="154.5" rx="3.5" ry="4.8" fill="#0284c7"/>
+                                        <ellipse cx="162.5" cy="154.5" rx="2" ry="3" fill="#0f172a"/>
+                                        <circle cx="161.2" cy="152" r="1.4" fill="#ffffff"/>
+                                    </g>
+                                    <g>
+                                        <path d="M184,84 C166,86 154,98 150,114 C158,114 168,108 182,102 Z" fill="#477080" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                        <path d="M164,46 C182,54 192,76 194,106 C196,138 194,174 188,200 L204,200 C216,170 220,132 214,96 C208,64 190,42 164,46 Z" fill="url(#sealBelly)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                        <path d="M132,48 C128,42 132,34 140,32 C146,20 162,12 180,16 C204,22 224,52 232,88 C240,126 234,170 218,206 C224,220 220,234 206,242 C202,244 198,238 200,232 C194,238 188,236 190,228 C184,232 180,226 184,218 C172,222 158,222 150,214 C154,204 168,196 188,196 C204,168 208,132 204,98 C200,68 184,48 164,46 C156,54 146,58 136,54 C132,52 130,50 132,48 Z" fill="url(#sealBody)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                                        <path d="M198,214 L190,228 M204,216 L200,232 M186,206 L166,212" stroke="#1e293b" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+                                        <circle cx="182" cy="24" r="3.2" fill="#335563" opacity="0.75"/>
+                                        <circle cx="196" cy="34" r="4.5" fill="#335563" opacity="0.75"/>
+                                        <circle cx="186" cy="40" r="2.8" fill="#335563" opacity="0.75"/>
+                                        <circle cx="212" cy="54" r="4.8" fill="#335563" opacity="0.75"/>
+                                        <circle cx="222" cy="76" r="3.8" fill="#335563" opacity="0.75"/>
+                                        <circle cx="216" cy="96" r="4.2" fill="#335563" opacity="0.75"/>
+                                        <circle cx="226" cy="118" r="3.5" fill="#335563" opacity="0.75"/>
+                                        <circle cx="220" cy="144" r="4.5" fill="#335563" opacity="0.75"/>
+                                        <circle cx="216" cy="172" r="3.5" fill="#335563" opacity="0.75"/>
+                                        <path d="M204,96 C194,108 190,124 190,140 C194,142 198,138 200,132 C202,138 206,138 208,130 C210,136 214,134 214,126 C216,112 214,100 208,92 Z" fill="url(#sealBody)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                        <path d="M200,132 L202,114 M208,130 L208,112" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+                                        <path d="M162,46 C166,58 164,68 156,70 C150,70 146,62 146,56 Z" fill="#7f1d1d" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+                                        <path d="M161,58 Q155,56 153,64 Q157,69 162,65 Z" fill="#fb7185"/>
+                                        <ellipse cx="134" cy="48" rx="5.5" ry="3.8" transform="rotate(-15 134 48)" fill="#fb7185" stroke="#1e293b" stroke-width="1.6"/>
+                                        <ellipse cx="133" cy="46.8" rx="2" ry="1" fill="#ffffff" opacity="0.7"/>
+                                        <path d="M128,50 Q120,52 116,54 M130,53 Q124,58 122,62 M140,52 Q144,58 146,64 M144,50 Q148,56 152,60" fill="none" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/>
+                                        <ellipse cx="138" cy="36" rx="5" ry="6.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+                                        <ellipse cx="136.5" cy="36.5" rx="3.2" ry="4.5" fill="#0284c7"/>
+                                        <ellipse cx="136.5" cy="36.5" rx="1.8" ry="2.8" fill="#0f172a"/>
+                                        <circle cx="135.5" cy="34.2" r="1.3" fill="#ffffff"/>
+                                        <ellipse cx="154" cy="34" rx="5.5" ry="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+                                        <ellipse cx="152.5" cy="34.5" rx="3.5" ry="4.8" fill="#0284c7"/>
+                                        <ellipse cx="152.5" cy="34.5" rx="2" ry="3" fill="#0f172a"/>
+                                        <circle cx="151.2" cy="32" r="1.4" fill="#ffffff"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="text-center space-y-2">
+                            <div class="sentence-text flex items-center justify-center gap-2 text-lg md:text-xl font-bold en-text">
+                                <button type="button" onclick="speakText('seals', null, false, 'card-seals')" class="text-teal-900 hover:text-teal-600 underline decoration-dotted px-1.5 py-0.5 rounded transition">seals</button>
+                                <span class="text-slate-300">/</span>
+                                <button type="button" onclick="speakText('cute', null, false, 'card-seals')" class="text-pink-600 hover:text-pink-500 underline decoration-dotted px-1.5 py-0.5 rounded transition">cute</button>
+                            </div>
+                            <p dir="rtl" class="text-xs sm:text-sm text-slate-600 font-bold">فقمات (جمع) / لطيفة</p>
+                            <button type="button" dir="rtl" onclick="speakCardWithPause('They\'re seals.', 'They are cute.', 'card-seals')" class="audio-btn w-full bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700 text-white font-bold py-2 px-3 rounded-xl text-xs shadow-sm flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>انطق الجملة: <span class="en-text">They're seals.</span></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 6. Dolphins / fast -->
+                    <div id="card-dolphins" data-speak="dolphins, fast" class="sentence-box bg-white/95 rounded-3xl border-2 border-teal-200 p-4 shadow-md hover:shadow-lg transition-all flex flex-col justify-between gap-3">
+                        <div class="relative rounded-2xl overflow-hidden border border-teal-100 bg-white p-1 clickable-phrase" onclick="speakText('dolphins, fast', null, false, 'card-dolphins')">
+                            <button type="button" onclick="event.stopPropagation(); speakText('dolphins, fast', null, false, 'card-dolphins')" class="audio-btn absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-teal-50 text-teal-600 shadow-md flex items-center justify-center border border-teal-200" title="استمع للنطق">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                            <div id="svg-template-dolphins" class="w-full h-44 mx-auto animate-float-delayed flex items-center justify-center bg-white">
+                                <svg viewBox="15 10 230 235" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                                    <defs>
+                                        <linearGradient id="dolphinBody" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#6096ba"/>
+                                            <stop offset="60%" stop-color="#487c9e"/>
+                                            <stop offset="100%" stop-color="#2b5876"/>
+                                        </linearGradient>
+                                        <linearGradient id="dolphinBelly" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#e0f2fe"/>
+                                            <stop offset="100%" stop-color="#bae6fd"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <circle cx="48" cy="36" r="4.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                    <circle cx="38" cy="48" r="6" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                    <circle cx="52" cy="62" r="3.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                    <circle cx="195" cy="28" r="4" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                    <circle cx="208" cy="40" r="5.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                    <circle cx="215" cy="54" r="3.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                    <circle cx="42" cy="182" r="3.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                    <circle cx="56" cy="196" r="5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                    <circle cx="68" cy="212" r="6.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                    <circle cx="206" cy="190" r="4" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                    <circle cx="218" cy="204" r="5.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                    <g>
+                                        <path d="M108,84 L106,104 C112,106 118,98 120,86 Z" fill="#2b5876" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                        <path d="M56,98 C72,104 92,96 114,84 C138,72 162,76 184,96 L188,88 C164,66 138,62 112,74 C90,84 72,92 56,98 Z" fill="url(#dolphinBelly)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                        <path d="M56,98 C48,98 44,92 52,86 C58,82 62,76 64,68 C68,48 92,38 116,38 C120,24 130,14 142,14 C138,24 138,34 140,42 C168,48 188,68 198,92 C212,86 226,86 234,94 C224,98 214,102 204,102 C212,110 216,120 212,128 C202,120 194,110 188,98 C168,78 144,72 122,82 C102,92 84,102 64,100 Z" fill="url(#dolphinBody)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                                        <path d="M54,93 Q70,95 84,88" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M124,78 C126,94 136,106 148,108 C150,100 144,86 134,76 Z" fill="url(#dolphinBody)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                        <circle cx="88" cy="72" r="5.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+                                        <circle cx="87" cy="72" r="3.4" fill="#991b1b"/>
+                                        <circle cx="86.5" cy="72" r="1.8" fill="#0f172a"/>
+                                        <circle cx="85.5" cy="70.5" r="1.3" fill="#ffffff"/>
+                                    </g>
+                                    <g>
+                                        <path d="M148,196 L154,218 C162,216 164,204 160,192 Z" fill="#2b5876" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                        <path d="M212,146 C198,162 182,184 156,196 C128,208 98,204 76,184 L82,176 C104,194 130,196 156,184 C180,174 196,154 212,146 Z" fill="url(#dolphinBelly)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                        <path d="M214,142 C222,140 222,132 212,130 C204,128 198,124 192,120 C180,112 162,118 146,134 C136,124 122,120 112,124 C120,132 124,140 124,148 C104,162 86,166 68,156 C64,144 54,134 44,134 C44,146 48,156 56,164 C48,170 44,180 48,188 C58,184 66,176 72,168 C88,196 122,206 154,194 C180,184 198,164 214,142 Z" fill="url(#dolphinBody)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                                        <path d="M214,137 Q198,142 184,148" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M134,174 C132,192 138,208 148,214 C154,206 152,190 144,174 Z" fill="url(#dolphinBody)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                        <circle cx="176" cy="134" r="5.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+                                        <circle cx="177" cy="134" r="3.4" fill="#991b1b"/>
+                                        <circle cx="177.5" cy="134" r="1.8" fill="#0f172a"/>
+                                        <circle cx="176.2" cy="132.5" r="1.3" fill="#ffffff"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="text-center space-y-2">
+                            <div class="sentence-text flex items-center justify-center gap-2 text-lg md:text-xl font-bold en-text">
+                                <button type="button" onclick="speakText('dolphins', null, false, 'card-dolphins')" class="text-teal-900 hover:text-teal-600 underline decoration-dotted px-1.5 py-0.5 rounded transition">dolphins</button>
+                                <span class="text-slate-300">/</span>
+                                <button type="button" onclick="speakText('fast', null, false, 'card-dolphins')" class="text-emerald-600 hover:text-emerald-500 underline decoration-dotted px-1.5 py-0.5 rounded transition">fast</button>
+                            </div>
+                            <p dir="rtl" class="text-xs sm:text-sm text-slate-600 font-bold">دلافين (جمع) / سريعة</p>
+                            <button type="button" dir="rtl" onclick="speakCardWithPause('They\'re dolphins.', 'They are fast.', 'card-dolphins')" class="audio-btn w-full bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700 text-white font-bold py-2 px-3 rounded-xl text-xs shadow-sm flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>انطق الجملة: <span class="en-text">They're dolphins.</span></span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- القسم الثاني (تمرين 2): Small Talk -->
+        <!-- ========================================== -->
+        <section class="bg-white rounded-3xl shadow-lg border border-indigo-200 overflow-hidden">
+            <!-- رأس القسم مع زر استمع للمحادثة كاملة في جهة اليمين -->
+            <div dir="ltr" class="bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-white">
+                <div class="flex items-center gap-3 clickable-phrase" onclick="speakText('2. Small Talk: Ask your partner and get the real answers.')">
+                    <span class="bg-white text-indigo-700 w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-lg shadow shrink-0">2</span>
+                    <h2 class="en-text text-lg sm:text-2xl font-bold tracking-wide">Small Talk: Ask your partner and get the real answers.</h2>
+                </div>
+                <button type="button" dir="rtl" onclick="playFullDialogue()" class="audio-btn ml-auto bg-white/25 hover:bg-white/35 text-white border border-white/40 px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-2 backdrop-blur-sm">
+                    <i class="fa-solid fa-headphones"></i>
+                    <span>استمع للمحادثة كاملة</span>
+                </button>
+            </div>
+
+            <!-- شريط أزرار اختيار الحيوان للمفرد والجمع بدون عناوين إضافية -->
+            <div class="bg-indigo-50/70 border-b border-indigo-100 p-4 sm:px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div dir="ltr" class="bg-white/90 rounded-2xl p-3 border border-indigo-200 flex gap-2">
+                        <button type="button" onclick="selectSingular('seahorse', 'slow', this)" class="singular-btn flex-1 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm bg-indigo-600 text-white border-2 border-indigo-600 shadow-sm transition en-text">a seahorse</button>
+                        <button type="button" onclick="selectSingular('walrus', 'fat', this)" class="singular-btn flex-1 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white text-indigo-900 border-2 border-indigo-200 hover:border-indigo-400 transition en-text">a walrus</button>
+                        <button type="button" onclick="selectSingular('whale', 'big', this)" class="singular-btn flex-1 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white text-indigo-900 border-2 border-indigo-200 hover:border-indigo-400 transition en-text">a whale</button>
+                    </div>
+                    <div dir="ltr" class="bg-white/90 rounded-2xl p-3 border border-teal-200 flex gap-2">
+                        <button type="button" onclick="selectPlural('sharks', 'scary', 'cute', this)" class="plural-btn flex-1 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm bg-teal-600 text-white border-2 border-teal-600 shadow-sm transition en-text">sharks</button>
+                        <button type="button" onclick="selectPlural('seals', 'cute', 'scary', this)" class="plural-btn flex-1 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white text-teal-900 border-2 border-teal-200 hover:border-teal-400 transition en-text">seals</button>
+                        <button type="button" onclick="selectPlural('dolphins', 'fast', 'slow', this)" class="plural-btn flex-1 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white text-teal-900 border-2 border-teal-200 hover:border-teal-400 transition en-text">dolphins</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جمل المحادثة الأربع مع ترجمة عربية متوسطة -->
+            <div class="p-5 sm:p-7 space-y-4 bg-gradient-to-b from-slate-50/70 to-white">
+
+                <!-- Sentence 1 -->
+                <div id="talk-box-1" dir="ltr" data-speak="What's that? It's a seahorse." class="sentence-box bg-indigo-50/60 border-2 border-indigo-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+                    <div class="flex-1 space-y-1.5">
+                        <div class="sentence-text text-lg md:text-xl font-bold text-slate-800 en-text flex flex-wrap items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-sm font-extrabold flex items-center justify-center shrink-0">1</span>
+                            <span class="clickable-phrase hover:text-indigo-700" onclick="speakText('What\'s that?', null, false, 'talk-box-1')">What's that?</span>
+                            <span class="clickable-phrase hover:text-indigo-700" onclick="speakText('It\'s a ' + state.singularAnimal + '.', null, false, 'talk-box-1')">
+                                It's a <span id="blank-1" class="bg-amber-200 text-amber-950 px-3 py-0.5 rounded-lg border-b-2 border-amber-400">seahorse</span>.
+                            </span>
+                        </div>
+                        <p dir="rtl" class="text-xs sm:text-sm text-slate-600 font-bold text-center">
+                            ما ذلك (للمفرد البعيد)؟ إنه <span id="ar-1" class="text-indigo-700 font-extrabold">حصان البحر</span>.
+                        </p>
+                    </div>
+                    <button type="button" dir="rtl" onclick="speakText('What\'s that? It\'s a ' + state.singularAnimal + '.', null, false, 'talk-box-1')" class="audio-btn bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow-sm flex items-center justify-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span>استمع للجملة 1</span>
+                    </button>
+                </div>
+
+                <!-- Sentence 2 -->
+                <div id="talk-box-2" dir="ltr" data-speak="What do you think about it? I think it's slow." class="sentence-box bg-indigo-50/60 border-2 border-indigo-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+                    <div class="flex-1 space-y-1.5">
+                        <div class="sentence-text text-lg md:text-xl font-bold text-slate-800 en-text flex flex-wrap items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-sm font-extrabold flex items-center justify-center shrink-0">2</span>
+                            <span class="clickable-phrase hover:text-indigo-700" onclick="speakText('What do you think about it?', null, false, 'talk-box-2')">What do you think about it?</span>
+                            <span class="clickable-phrase hover:text-indigo-700" onclick="speakText('I think it\'s ' + state.singularAdj + '.', null, false, 'talk-box-2')">
+                                I think it's <span id="blank-2" class="bg-amber-200 text-amber-950 px-3 py-0.5 rounded-lg border-b-2 border-amber-400">slow</span>.
+                            </span>
+                        </div>
+                        <p dir="rtl" class="text-xs sm:text-sm text-slate-600 font-bold text-center">
+                            ما رأيك به؟ أعتقد أنه <span id="ar-2" class="text-indigo-700 font-extrabold">بطيء</span>.
+                        </p>
+                    </div>
+                    <button type="button" dir="rtl" onclick="speakText('What do you think about it? I think it\'s ' + state.singularAdj + '.', null, false, 'talk-box-2')" class="audio-btn bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow-sm flex items-center justify-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span>استمع للجملة 2</span>
+                    </button>
+                </div>
+
+                <!-- Sentence 3 -->
+                <div id="talk-box-3" dir="ltr" data-speak="What are those? They're sharks." class="sentence-box bg-teal-50/60 border-2 border-teal-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+                    <div class="flex-1 space-y-1.5">
+                        <div class="sentence-text text-lg md:text-xl font-bold text-slate-800 en-text flex flex-wrap items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-teal-600 text-white text-sm font-extrabold flex items-center justify-center shrink-0">3</span>
+                            <span class="clickable-phrase hover:text-teal-700" onclick="speakText('What are those?', null, false, 'talk-box-3')">What are those?</span>
+                            <span class="clickable-phrase hover:text-teal-700" onclick="speakText('They\'re ' + state.pluralAnimal + '.', null, false, 'talk-box-3')">
+                                They're <span id="blank-3" class="bg-amber-200 text-amber-950 px-3 py-0.5 rounded-lg border-b-2 border-amber-400">sharks</span>.
+                            </span>
+                        </div>
+                        <p dir="rtl" class="text-xs sm:text-sm text-slate-600 font-bold text-center">
+                            ما أولئك (للجمع البعيد)؟ إنها <span id="ar-3" class="text-teal-700 font-extrabold">أسماك القرش</span>.
+                        </p>
+                    </div>
+                    <button type="button" dir="rtl" onclick="speakText('What are those? They\'re ' + state.pluralAnimal + '.', null, false, 'talk-box-3')" class="audio-btn bg-teal-600 hover:bg-teal-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow-sm flex items-center justify-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span>استمع للجملة 3</span>
+                    </button>
+                </div>
+
+                <!-- Sentence 4 -->
+                <div id="talk-box-4" dir="ltr" data-speak="What do you think about them? I don't think they're cute." class="sentence-box bg-teal-50/60 border-2 border-teal-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+                    <div class="flex-1 space-y-1.5">
+                        <div class="sentence-text text-lg md:text-xl font-bold text-slate-800 en-text flex flex-wrap items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-teal-600 text-white text-sm font-extrabold flex items-center justify-center shrink-0">4</span>
+                            <span class="clickable-phrase hover:text-teal-700" onclick="speakText('What do you think about them?', null, false, 'talk-box-4')">What do you think about them?</span>
+                            <span class="clickable-phrase hover:text-teal-700" onclick="speakText('I don\'t think they\'re ' + state.pluralNegAdj + '.', null, false, 'talk-box-4')">
+                                I don't think they're <span id="blank-4" class="bg-amber-200 text-amber-950 px-3 py-0.5 rounded-lg border-b-2 border-amber-400">cute</span>.
+                            </span>
+                        </div>
+                        <p dir="rtl" class="text-xs sm:text-sm text-slate-600 font-bold text-center">
+                            ما رأيك بها؟ لا أعتقد أنها <span id="ar-4" class="text-teal-700 font-extrabold">لطيفة</span>.
+                        </p>
+                    </div>
+                    <button type="button" dir="rtl" onclick="speakText('What do you think about them? I don\'t think they\'re ' + state.pluralNegAdj + '.', null, false, 'talk-box-4')" class="audio-btn bg-teal-600 hover:bg-teal-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow-sm flex items-center justify-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span>استمع للجملة 4</span>
+                    </button>
+                </div>
+
+                <!-- زر الاستماع للمحادثة كاملة -->
+                <div class="text-center pt-3">
+                    <button type="button" onclick="playFullDialogue()" class="audio-btn bg-gradient-to-r from-indigo-600 to-teal-600 hover:from-indigo-700 hover:to-teal-700 text-white font-bold px-6 py-3 rounded-2xl shadow-md inline-flex items-center gap-2">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>استمع للمحادثة كاملة بالترتيب</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- القسم الثالث: اختبار الاستماع السريع (Listen & Choose) -->
+        <!-- ========================================== -->
+        <section class="bg-white rounded-3xl shadow-lg border border-amber-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-white">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-white text-amber-600 font-extrabold flex items-center justify-center text-lg shadow shrink-0">
+                        <i class="fa-solid fa-star"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold">اختبار الاستماع السريع <span class="en-text">(Listen &amp; Choose)</span></h3>
+                        <p class="text-xs text-amber-100 font-semibold">استمع لصوت المعلمة واختر الحيوان البحري الصحيح</p>
+                    </div>
+                </div>
+                <div class="bg-white/25 backdrop-blur-sm border border-white/40 text-white font-extrabold px-4 py-1.5 rounded-full text-sm">
+                    النقاط: <span id="quiz-score" class="text-yellow-200 en-text text-base">0</span>
+                </div>
+            </div>
+
+            <div class="p-6 text-center space-y-5 bg-gradient-to-b from-amber-50/40 to-white">
+                <button type="button" onclick="playQuizPrompt()" class="audio-btn bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold px-7 py-3 rounded-2xl shadow-md inline-flex items-center gap-2.5 text-base sm:text-lg">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span>اضغط لسماع السؤال</span>
+                </button>
+                <p id="quiz-hint" class="text-sm font-bold text-slate-500 en-text">Click the button above to listen!</p>
+
+                <div id="quiz-options" class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+                    <!-- يتم توليد خيارات الاختبار عبر JavaScript -->
+                </div>
+
+                <div id="quiz-feedback" class="hidden font-bold text-sm sm:text-base py-2.5 px-5 rounded-2xl max-w-md mx-auto"></div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- شارة رقم الصفحة والوحدة: UNIT 2 • PAGE 10 -->
+        <!-- ========================================== -->
+        <div class="flex justify-center pt-2">
+            <div dir="ltr" onclick="speakText('Unit 2, Page 10')" title="اضغط للاستماع لرقم الصفحة" class="clickable-phrase bg-[#fffbeb] border border-amber-200/80 rounded-3xl p-3 sm:px-6 shadow-md inline-flex items-center gap-4">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-800 text-white font-extrabold text-xl sm:text-2xl flex items-center justify-center shadow-md shrink-0 en-text">
+                    10
+                </div>
+                <div class="text-left">
+                    <div class="en-text text-lg sm:text-xl font-extrabold text-teal-900 tracking-wide flex items-center gap-1.5">
+                        <span>UNIT 2</span>
+                        <span class="text-teal-700">•</span>
+                        <span>PAGE <span class="text-sky-600">10</span></span>
+                    </div>
+                    <p dir="rtl" class="text-xs sm:text-sm font-bold text-amber-800 mt-0.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-book-open text-sky-500"></i>
+                        <span>صفحة ١٠ • كتاب الطالب</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- تذييل تعليمي -->
+    <footer class="max-w-5xl mx-auto px-4 pt-8 pb-4 text-center">
+        <div class="bg-white/85 border border-slate-200/80 rounded-2xl py-3 px-6 inline-flex flex-wrap items-center justify-center gap-3 shadow-sm text-xs sm:text-sm text-slate-600">
+            <span class="en-text font-extrabold text-teal-700 tracking-wide">LANGUA LEARN</span>
+            <span class="text-slate-300">•</span>
+            <span class="font-bold text-slate-700">جميع الحقوق محفوظة للأستاذ: ماجد سعد السويهري</span>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- البرمجة التفاعلية ونفس نظام الصوت التعليمي الهادئ -->
+    <!-- ========================================== -->
+    <script>
+        // --- قوائم الجمل الخاصة بقسم الحيوانات البحرية ---
+        const allPosterPhrases = [
+            "a seahorse, slow",
+            "a walrus, fat",
+            "a whale, big",
+            "sharks, scary",
+            "seals, cute",
+            "dolphins, fast"
+        ];
+
+        const allPosterSentencePairs = [
+            { first: "It's a seahorse.", second: "It is slow.", cardId: "card-seahorse" },
+            { first: "It's a walrus.", second: "It is fat.", cardId: "card-walrus" },
+            { first: "It's a whale.", second: "It is big.", cardId: "card-whale" },
+            { first: "They're sharks.", second: "They are scary.", cardId: "card-sharks" },
+            { first: "They're seals.", second: "They are cute.", cardId: "card-seals" },
+            { first: "They're dolphins.", second: "They are fast.", cardId: "card-dolphins" }
+        ];
+
+        // --- بيانات وحالة المحادثة (Small Talk) ---
+        const translations = {
+            'seahorse': 'حصان البحر',
+            'walrus': 'فظ البحر',
+            'whale': 'حوت',
+            'slow': 'بطيء',
+            'fat': 'سمين',
+            'big': 'كبير',
+            'sharks': 'أسماك القرش',
+            'seals': 'فقمات',
+            'dolphins': 'دلافين',
+            'cute': 'لطيفة',
+            'scary': 'مخيفة',
+            'slow_pl': 'بطيئة'
+        };
+
+        const state = {
+            singularAnimal: 'seahorse',
+            singularAdj: 'slow',
+            pluralAnimal: 'sharks',
+            pluralNegAdj: 'cute'
+        };
+
+        function updateTalkDataSpeakAttrs() {
+            const box1 = document.getElementById('talk-box-1');
+            const box2 = document.getElementById('talk-box-2');
+            const box3 = document.getElementById('talk-box-3');
+            const box4 = document.getElementById('talk-box-4');
+
+            if (box1) box1.setAttribute('data-speak', `What's that? It's a ${state.singularAnimal}.`);
+            if (box2) box2.setAttribute('data-speak', `What do you think about it? I think it's ${state.singularAdj}.`);
+            if (box3) box3.setAttribute('data-speak', `What are those? They're ${state.pluralAnimal}.`);
+            if (box4) box4.setAttribute('data-speak', `What do you think about them? I don't think they're ${state.pluralNegAdj}.`);
+        }
+
+        function selectSingular(animal, adj, btn) {
+            state.singularAnimal = animal;
+            state.singularAdj = adj;
+
+            const blank1 = document.getElementById('blank-1');
+            const blank2 = document.getElementById('blank-2');
+            const ar1 = document.getElementById('ar-1');
+            const ar2 = document.getElementById('ar-2');
+
+            if (blank1) blank1.textContent = animal;
+            if (blank2) blank2.textContent = adj;
+            if (ar1) ar1.textContent = translations[animal];
+            if (ar2) ar2.textContent = translations[adj];
+            updateTalkDataSpeakAttrs();
+
+            document.querySelectorAll('.singular-btn').forEach(b => {
+                b.className = 'singular-btn flex-1 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white text-indigo-900 border-2 border-indigo-200 hover:border-indigo-400 transition en-text';
+            });
+            if (btn) {
+                btn.className = 'singular-btn flex-1 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm bg-indigo-600 text-white border-2 border-indigo-600 shadow-sm transition en-text';
+            }
+
+            speakText(`a ${animal}, ${adj}`);
+        }
+
+        function selectPlural(animal, realAdj, negAdj, btn) {
+            state.pluralAnimal = animal;
+            state.pluralNegAdj = negAdj;
+
+            const blank3 = document.getElementById('blank-3');
+            const blank4 = document.getElementById('blank-4');
+            const ar3 = document.getElementById('ar-3');
+            const ar4 = document.getElementById('ar-4');
+
+            if (blank3) blank3.textContent = animal;
+            if (blank4) blank4.textContent = negAdj;
+            if (ar3) ar3.textContent = translations[animal];
+            if (ar4) ar4.textContent = translations[negAdj === 'slow' ? 'slow_pl' : negAdj];
+            updateTalkDataSpeakAttrs();
+
+            document.querySelectorAll('.plural-btn').forEach(b => {
+                b.className = 'plural-btn flex-1 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white text-teal-900 border-2 border-teal-200 hover:border-teal-400 transition en-text';
+            });
+            if (btn) {
+                btn.className = 'plural-btn flex-1 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm bg-teal-600 text-white border-2 border-teal-600 shadow-sm transition en-text';
+            }
+
+            speakText(`${animal}, ${realAdj}`);
+        }
+
+        function playFullDialogue() {
+            const dialogueLines = [
+                `What's that? It's a ${state.singularAnimal}.`,
+                `What do you think about it? I think it's ${state.singularAdj}.`,
+                `What are those? They're ${state.pluralAnimal}.`,
+                `What do you think about them? I don't think they're ${state.pluralNegAdj}.`
+            ];
+            speakSequence(dialogueLines);
+        }
+
+        // --- دالة مساعدة لنسخ رسومات SVG بمعرّفات فريدة لمنع تعارض التدرجات ---
+        function cloneSvgWithUniqueIds(sourceSvg, prefix) {
+            const cloned = sourceSvg.cloneNode(true);
+            const idMap = {};
+
+            cloned.querySelectorAll('[id]').forEach(el => {
+                const oldId = el.getAttribute('id');
+                const newId = `${prefix}-${oldId}`;
+                idMap[oldId] = newId;
+                el.setAttribute('id', newId);
+            });
+
+            if (Object.keys(idMap).length > 0) {
+                cloned.querySelectorAll('*').forEach(el => {
+                    ['fill', 'stroke', 'filter', 'clip-path', 'mask'].forEach(attr => {
+                        const val = el.getAttribute(attr);
+                        if (val && val.includes('url(#')) {
+                            const updated = val.replace(/url\(#([^)]+)\)/g, (m, id) => {
+                                return idMap[id] ? `url(#${idMap[id]})` : m;
+                            });
+                            el.setAttribute(attr, updated);
+                        }
+                    });
+                    ['href', 'xlink:href'].forEach(attr => {
+                        const val = el.getAttribute(attr);
+                        if (val && val.startsWith('#')) {
+                            const oldId = val.slice(1);
+                            if (idMap[oldId]) {
+                                el.setAttribute(attr, `#${idMap[oldId]}`);
+                            }
+                        }
+                    });
+                });
+            }
+
+            return cloned;
+        }
+
+        // --- اختبار الاستماع السريع (Listen & Choose) ---
+        const quizItems = [
+            { word: 'a seahorse', ar: 'حصان البحر', templateId: 'svg-template-seahorse' },
+            { word: 'a walrus', ar: 'فظ البحر', templateId: 'svg-template-walrus' },
+            { word: 'a whale', ar: 'حوت', templateId: 'svg-template-whale' },
+            { word: 'sharks', ar: 'أسماك القرش', templateId: 'svg-template-sharks' },
+            { word: 'seals', ar: 'فقمات', templateId: 'svg-template-seals' },
+            { word: 'dolphins', ar: 'دلافين', templateId: 'svg-template-dolphins' }
+        ];
+
+        let currentQuizTarget = null;
+        let score = 0;
+        let isQuizTransitioning = false;
+
+        function initQuiz() {
+            const container = document.getElementById('quiz-options');
+            if (!container) return;
+            container.innerHTML = '';
+
+            quizItems.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'bg-white hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-400 rounded-2xl p-3 flex flex-col items-center gap-2 transition shadow-sm group cursor-pointer';
+
+                const templateContainer = document.getElementById(item.templateId);
+                const sourceSvg = templateContainer ? templateContainer.querySelector('svg') : null;
+                const svgEl = sourceSvg ? cloneSvgWithUniqueIds(sourceSvg, `quiz-${idx}`) : null;
+                if (svgEl) {
+                    svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                    svgEl.setAttribute('class', 'w-full h-full object-contain rounded-lg');
+                }
+
+                const imgWrapper = document.createElement('div');
+                imgWrapper.className = 'w-full h-24 bg-white rounded-xl border border-slate-100 overflow-hidden flex items-center justify-center p-1 shadow-inner group-hover:scale-105 transition-transform';
+                if (svgEl) imgWrapper.appendChild(svgEl);
+
+                const titleSpan = document.createElement('span');
+                titleSpan.className = 'font-bold text-base text-slate-800 en-text';
+                titleSpan.textContent = item.word;
+
+                const arSpan = document.createElement('span');
+                arSpan.className = 'text-xs text-slate-500 font-bold';
+                arSpan.textContent = item.ar;
+
+                btn.appendChild(imgWrapper);
+                btn.appendChild(titleSpan);
+                btn.appendChild(arSpan);
+
+                btn.onclick = () => checkQuizAnswer(item, btn);
+                container.appendChild(btn);
+            });
+
+            pickNewQuizTarget(false);
+        }
+
+        function pickNewQuizTarget(autoSpeak = true) {
+            const candidates = currentQuizTarget
+                ? quizItems.filter(item => item.word !== currentQuizTarget.word)
+                : quizItems;
+            const randomIdx = Math.floor(Math.random() * candidates.length);
+            currentQuizTarget = candidates[randomIdx];
+            if (autoSpeak) {
+                playQuizPrompt();
+            }
+        }
+
+        function playQuizPrompt() {
+            if (!currentQuizTarget) pickNewQuizTarget(false);
+            const hintEl = document.getElementById('quiz-hint');
+            if (hintEl) hintEl.textContent = 'Listen carefully and choose the right sea animal...';
+            speakText(`Find: ${currentQuizTarget.word}`);
+        }
+
+        async function checkQuizAnswer(selectedItem, btnElement) {
+            if (isQuizTransitioning) return;
+
+            const feedback = document.getElementById('quiz-feedback');
+            if (!feedback || !currentQuizTarget) return;
+
+            feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'border-emerald-300', 'bg-rose-100', 'text-rose-800', 'border-rose-300');
+            btnElement.classList.remove('shake');
+
+            if (selectedItem.word === currentQuizTarget.word) {
+                // إيقاف أي صوت سابق أولاً ثم تفعيل قفل الانتقال لمنع النقرات المزدوجة
+                stopAudio();
+                isQuizTransitioning = true;
+                const mySession = speechSessionCounter;
+
+                score += 10;
+                const scoreEl = document.getElementById('quiz-score');
+                if (scoreEl) scoreEl.textContent = score;
+
+                feedback.textContent = `ممتاز يا بطل! إجابة صحيحة: ${selectedItem.word}`;
+                feedback.classList.add('bg-emerald-100', 'text-emerald-800', 'border', 'border-emerald-300');
+                btnElement.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-4', 'ring-emerald-300');
+                showToast(`أحسنت! +10 نقاط (${selectedItem.word})`);
+
+                try {
+                    // يقرأ الكلمة كاملة أولاً وينتظر انتهاء النطق تماماً
+                    await speakText(`Great job! ${selectedItem.word}`, null, true);
+                    if (mySession !== speechSessionCounter) return;
+
+                    // وقفة قصيرة قبل الانتقال للسؤال التالي
+                    await new Promise(res => {
+                        const nextTimer = setTimeout(res, 700);
+                        activeTimeouts.push(nextTimer);
+                    });
+                    if (mySession !== speechSessionCounter) return;
+
+                    feedback.classList.add('hidden');
+                    btnElement.classList.remove('border-emerald-500', 'bg-emerald-50', 'ring-4', 'ring-emerald-300');
+                    isQuizTransitioning = false;
+                    pickNewQuizTarget(true);
+                } finally {
+                    btnElement.classList.remove('border-emerald-500', 'bg-emerald-50', 'ring-4', 'ring-emerald-300');
+                    if (mySession === speechSessionCounter) {
+                        isQuizTransitioning = false;
+                    }
+                }
+            } else {
+                btnElement.classList.add('shake');
+                feedback.textContent = `حاول مرة أخرى! لقد اخترت ${selectedItem.word}`;
+                feedback.classList.add('bg-rose-100', 'text-rose-800', 'border', 'border-rose-300');
+                speakText(`Try again! That is ${selectedItem.word}`);
+            }
+        }
+
+        // ==========================================
+        // نظام الصوت التعليمي الهادئ للمعلمة (مطابق 100% لملف صفحة 23)
+        // ==========================================
+        let preferMaleTeacher = false;
+        let isSlowTrainingMode = false;
+        let isSequencePlaying = false;
+        let activeTimeouts = [];
+        let speechSessionCounter = 0;
+
+        function getCurrentSpeechRate() {
+            return isSlowTrainingMode ? 0.65 : 0.76;
+        }
+
+        function showLiveReadingToast(txt) {
+            const toast = document.getElementById('liveReadingToast');
+            const wordEl = document.getElementById('toastWord');
+            const rateEl = document.getElementById('toastRateLabel');
+            if (rateEl) rateEl.innerText = `Calm Educational Voice (${getCurrentSpeechRate()}x):`;
+            if (wordEl) wordEl.innerText = txt;
+            if (toast) {
+                toast.classList.remove('opacity-0', 'translate-y-8');
+                toast.classList.add('opacity-100', 'translate-y-0');
+            }
+        }
+
+        function hideLiveReadingToast() {
+            const toast = document.getElementById('liveReadingToast');
+            if (toast) {
+                toast.classList.add('opacity-0', 'translate-y-8');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }
+        }
+
+        function toggleSpeechSpeed() {
+            isSlowTrainingMode = !isSlowTrainingMode;
+            const speedLabel = document.getElementById('speed-label');
+            if (speedLabel) {
+                speedLabel.textContent = isSlowTrainingMode ? "بطيء جداً (0.65x)" : "هادئ (0.76x)";
+            }
+            showToast(isSlowTrainingMode ? "تم تفعيل النطق البطيء جداً للتدريب!" : "تم تفعيل الصوت التعليمي الهادئ (0.76x)!");
+        }
+
+        function changeTeacherVoice(voiceMode) {
+            preferMaleTeacher = (voiceMode === 'calm-male');
+            stopAudio();
+            speakText("Hello! Let's read calmly together.");
+            showToast(preferMaleTeacher ? "تم تفعيل صوت المعلم الهادئ" : "تم تفعيل صوت المعلمة الهادئة");
+        }
+
+        function findCalmEducationalVoice(voicesList, preferMale = false) {
+            if (!voicesList || voicesList.length === 0) return null;
+            const enVoices = voicesList.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            const pool = enVoices.length > 0 ? enVoices : voicesList;
+
+            const femalePriority = [
+                'emma online (natural)',
+                'ava online (natural)',
+                'jenny online (natural)',
+                'aria online (natural)',
+                'michelle online (natural)',
+                'ana online (natural)',
+                'clara online (natural)',
+                'sonia online (natural)',
+                'google uk english female',
+                'google us english',
+                'samantha',
+                'karen',
+                'moira',
+                'tessa'
+            ];
+
+            const malePriority = [
+                'william multilingual',
+                'william online (natural)',
+                'andrew online (natural)',
+                'liam online (natural)',
+                'ryan online (natural)',
+                'daniel',
+                'david',
+                'mark'
+            ];
+
+            const listToCheck = preferMale ? [...malePriority, ...femalePriority] : [...femalePriority, ...malePriority];
+            for (const key of listToCheck) {
+                const match = pool.find(v => v.name.toLowerCase().includes(key));
+                if (match) return match;
+            }
+            return pool[0] || null;
+        }
+
+        function setSpeakingUI(isSpeaking) {
+            const pulse = document.getElementById('teacher-pulse');
+            const stopBtn = document.getElementById('stop-audio-btn');
+
+            if (isSpeaking) {
+                if (pulse) pulse.classList.remove('hidden');
+                if (stopBtn) stopBtn.classList.remove('hidden');
+            } else {
+                if (pulse) pulse.classList.add('hidden');
+                if (stopBtn) stopBtn.classList.add('hidden');
+            }
+        }
+
+        function clearHighlights() {
+            document.querySelectorAll('.active-reading-box').forEach(el => {
+                el.classList.remove('active-reading-box');
+            });
+            document.querySelectorAll('.active-reading-text').forEach(el => {
+                el.classList.remove('active-reading-text');
+            });
+        }
+
+        function highlightCardById(cardId) {
+            clearHighlights();
+            if (!cardId) return;
+            const el = document.getElementById(cardId);
+            if (!el) return;
+            el.classList.add('active-reading-box');
+            const innerText = el.querySelector('.sentence-text');
+            if (innerText) innerText.classList.add('active-reading-text');
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function highlightSentence(text) {
+            clearHighlights();
+            if (!text) return;
+
+            const normalizedTarget = text.trim().replace(/\s+/g, ' ');
+            const speakElements = document.querySelectorAll('[data-speak]');
+
+            for (const el of speakElements) {
+                const attrText = (el.getAttribute('data-speak') || '').trim().replace(/\s+/g, ' ');
+                if (attrText === normalizedTarget) {
+                    if (el.classList.contains('sentence-box')) {
+                        el.classList.add('active-reading-box');
+                        const innerText = el.querySelector('.sentence-text');
+                        if (innerText) innerText.classList.add('active-reading-text');
+                    } else {
+                        el.classList.add('active-reading-text');
+                    }
+                    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    break;
+                }
+            }
+        }
+
+        function stopAudio() {
+            isSequencePlaying = false;
+            isQuizTransitioning = false;
+            speechSessionCounter++;
+            activeTimeouts.forEach(t => {
+                clearTimeout(t);
+                clearInterval(t);
+            });
+            activeTimeouts = [];
+
+            if ('speechSynthesis' in window) {
+                try {
+                    window.speechSynthesis.cancel();
+                } catch (e) {}
+            }
+            clearHighlights();
+            hideLiveReadingToast();
+            setSpeakingUI(false);
+        }
+
+        function speakText(text, btnElement = null, keepSequenceState = false, highlightCardId = null) {
+            return new Promise((resolve) => {
+                if (!keepSequenceState) {
+                    stopAudio();
+                }
+
+                const mySession = speechSessionCounter;
+                const rate = getCurrentSpeechRate();
+                const pitch = preferMaleTeacher ? 0.94 : 1.04;
+
+                if (highlightCardId) {
+                    highlightCardById(highlightCardId);
+                } else {
+                    highlightSentence(text);
+                }
+                showLiveReadingToast(text);
+                setSpeakingUI(true);
+
+                let finished = false;
+                let safetyTimer = null;
+                const finishOnce = () => {
+                    if (finished) return;
+                    finished = true;
+                    if (safetyTimer) clearTimeout(safetyTimer);
+                    if (!keepSequenceState && mySession === speechSessionCounter) {
+                        clearHighlights();
+                        hideLiveReadingToast();
+                        setSpeakingUI(false);
+                    }
+                    resolve();
+                };
+
+                const words = text.trim().split(/\s+/).filter(Boolean).length;
+                const safetyMs = Math.max(2200, Math.round((words / rate) * 750) + 1800);
+                safetyTimer = setTimeout(finishOnce, safetyMs);
+                activeTimeouts.push(safetyTimer);
+
+                if (!('speechSynthesis' in window)) {
+                    return;
+                }
+
+                const startTimer = setTimeout(() => {
+                    if (mySession !== speechSessionCounter || finished) return;
+                    try {
+                        const voices = window.speechSynthesis.getVoices();
+                        const chosenVoice = findCalmEducationalVoice(voices, preferMaleTeacher);
+
+                        const utterance = new SpeechSynthesisUtterance(text);
+                        window.activeUtteranceRef = utterance;
+                        if (chosenVoice) {
+                            utterance.voice = chosenVoice;
+                            utterance.lang = chosenVoice.lang || 'en-US';
+                        } else {
+                            utterance.lang = 'en-US';
+                        }
+                        utterance.rate = rate;
+                        utterance.pitch = pitch;
+                        utterance.volume = 1.0;
+
+                        utterance.onend = finishOnce;
+                        utterance.onerror = (err) => {
+                            if (err && (err.error === 'canceled' || err.error === 'interrupted')) return;
+                            finishOnce();
+                        };
+
+                        window.speechSynthesis.speak(utterance);
+                    } catch (e) {
+                        finishOnce();
+                    }
+                }, 50);
+                activeTimeouts.push(startTimer);
+            });
+        }
+
+        async function speakCardWithPause(firstText, secondText, cardId = null, pauseMs = 2000) {
+            stopAudio();
+            isSequencePlaying = true;
+            const mySession = speechSessionCounter;
+
+            try {
+                // قراءة الجملة الأولى
+                await speakText(firstText, null, true, cardId);
+                if (!isSequencePlaying || mySession !== speechSessionCounter) return;
+
+                // انتظار لمدة ثانيتين مع إبقاء البطاقة مظللة
+                showLiveReadingToast(`${firstText}  ...  (2s)`);
+                setSpeakingUI(true);
+                await new Promise(res => {
+                    const pauseTimer = setTimeout(res, pauseMs);
+                    activeTimeouts.push(pauseTimer);
+                });
+                if (!isSequencePlaying || mySession !== speechSessionCounter) return;
+
+                // قراءة الجملة الثانية
+                await speakText(secondText, null, true, cardId);
+            } finally {
+                if (mySession === speechSessionCounter) {
+                    isSequencePlaying = false;
+                    clearHighlights();
+                    hideLiveReadingToast();
+                    setSpeakingUI(false);
+                }
+            }
+        }
+
+        async function playAllPosterSentences() {
+            stopAudio();
+            isSequencePlaying = true;
+            const mySession = speechSessionCounter;
+
+            try {
+                for (let i = 0; i < allPosterSentencePairs.length; i++) {
+                    if (!isSequencePlaying || mySession !== speechSessionCounter) break;
+                    const pair = allPosterSentencePairs[i];
+
+                    await speakText(pair.first, null, true, pair.cardId);
+                    if (!isSequencePlaying || mySession !== speechSessionCounter) break;
+
+                    showLiveReadingToast(`${pair.first}  ...  (2s)`);
+                    setSpeakingUI(true);
+                    await new Promise(res => {
+                        const pauseTimer = setTimeout(res, 2000);
+                        activeTimeouts.push(pauseTimer);
+                    });
+                    if (!isSequencePlaying || mySession !== speechSessionCounter) break;
+
+                    await speakText(pair.second, null, true, pair.cardId);
+                    if (!isSequencePlaying || mySession !== speechSessionCounter) break;
+
+                    if (i < allPosterSentencePairs.length - 1) {
+                        await new Promise(res => {
+                            const nextTimer = setTimeout(res, 650);
+                            activeTimeouts.push(nextTimer);
+                        });
+                    }
+                }
+            } finally {
+                if (mySession === speechSessionCounter) {
+                    isSequencePlaying = false;
+                    clearHighlights();
+                    hideLiveReadingToast();
+                    setSpeakingUI(false);
+                }
+            }
+        }
+
+        async function speakSequence(sentences) {
+            stopAudio();
+            isSequencePlaying = true;
+            const mySession = speechSessionCounter;
+
+            try {
+                for (let i = 0; i < sentences.length; i++) {
+                    if (!isSequencePlaying || mySession !== speechSessionCounter) break;
+
+                    await speakText(sentences[i], null, true);
+
+                    if (!isSequencePlaying || mySession !== speechSessionCounter) break;
+                    if (i < sentences.length - 1) {
+                        await new Promise(res => {
+                            const pauseTimer = setTimeout(res, 420);
+                            activeTimeouts.push(pauseTimer);
+                        });
+                    }
+                }
+            } finally {
+                if (mySession === speechSessionCounter) {
+                    isSequencePlaying = false;
+                    clearHighlights();
+                    hideLiveReadingToast();
+                    setSpeakingUI(false);
+                }
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            if (!toast || !toastText) return;
+
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        window.onload = function () {
+            initQuiz();
+            updateTalkDataSpeakAttrs();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+                window.speechSynthesis.onvoiceschanged = () => {
+                    window.speechSynthesis.getVoices();
+                };
+            }
+        };
+    </script>
+</body>
+</html>
